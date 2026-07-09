@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local editor / tooling config
+.claude/
+.vscode/
+.idea/
+
+# Generated map outputs (anchored to repo root so the app template under
+# ermap/templates/ is NOT ignored).
+/out/
+/out_jake/
+/warp_labels.json
+/warp_labels.csv
+/warp_labels.txt
+/warp_map.dot
+/warp_map.html
+
+# Third-party Archipelago source, pulled in only to regenerate the data files
+# (see README - download these from ArchipelagoMW/Archipelago when refreshing).
+regions_ap.py
+locations_ap.py
+rules_ap.py
+logic_ap.py
+regions.py
+locations.py
+
+# Third-party PopTracker pack (external repo, cloned for reference only)
+rb_tracker/
+
+# Spoiler logs are per-seed; the one committed sample is force-added.
+*Spoiler.txt
+!sample_Spoiler.txt

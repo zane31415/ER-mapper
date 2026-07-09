@@ -1,0 +1,1732 @@
+{
+ "source": "ArchipelagoMW/Archipelago worlds/pokemon_rb/regions.py (main)",
+ "note": "Fixed, non-randomized region connections. 'two_way' false => one-directional. 'rule' is a boolean tree (op and/or, k children, or leaf {a: atom}) describing access requirements; null = always open. Atoms: pred:<logic fn>, has:<item/event>, opt:<setting>. Wild/Grass/Fishing and Menu/virtual regions are omitted.",
+ "connections": [
+  {
+   "a": "Pallet Town",
+   "b": "Route 1",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 1",
+   "b": "Viridian City",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Viridian City",
+   "b": "Route 22",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 22",
+   "b": "Route 22-F",
+   "two_way": false,
+   "rule": {
+    "a": "has:Defeat Viridian Gym Giovanni"
+   }
+  },
+  {
+   "a": "Route 22 Gate-S",
+   "b": "Route 22 Gate-N",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Viridian City-N",
+   "b": "Viridian City-G",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 2-SW",
+   "b": "Route 2-SE",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_cut"
+   }
+  },
+  {
+   "a": "Route 2-NW",
+   "b": "Route 2-NE",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_cut"
+   }
+  },
+  {
+   "a": "Route 2-E",
+   "b": "Route 2-NE",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_cut"
+   }
+  },
+  {
+   "a": "Route 2-SW",
+   "b": "Viridian City-N",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 2-NW",
+   "b": "Pewter City",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Pewter City",
+   "b": "Pewter City-E",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Pewter City-M",
+   "b": "Pewter City",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Pewter City",
+   "b": "Pewter City-M",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_cut"
+   }
+  },
+  {
+   "a": "Pewter City-E",
+   "b": "Route 3",
+   "two_way": false,
+   "rule": {
+    "a": "pred:route"
+   }
+  },
+  {
+   "a": "Route 3",
+   "b": "Pewter City-E",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Route 4-W",
+   "b": "Route 3",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 24",
+   "b": "Cerulean City-Water",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Cerulean City-Water",
+   "b": "Route 4-Lass",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Route 4-Lass",
+   "b": "Route 4-C",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Route 4-C",
+   "b": "Route 4-E",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Route 4-E",
+   "b": "Cerulean City",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Cerulean City",
+   "b": "Route 24",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Cerulean City",
+   "b": "Cerulean City-T",
+   "two_way": true,
+   "rule": {
+    "a": "has:Help Bill"
+   }
+  },
+  {
+   "a": "Cerulean City-Outskirts",
+   "b": "Cerulean City",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Cerulean City",
+   "b": "Cerulean City-Outskirts",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_cut"
+   }
+  },
+  {
+   "a": "Cerulean City-Outskirts",
+   "b": "Route 9",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_cut"
+   }
+  },
+  {
+   "a": "Cerulean City-Outskirts",
+   "b": "Route 5",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Cerulean Cave B1F",
+   "b": "Cerulean Cave B1F-E",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Route 24",
+   "b": "Route 25",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 9",
+   "b": "Route 10-N",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 10-N",
+   "b": "Route 10-C",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Route 10-C",
+   "b": "Route 10-P",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "has:Plant Key"
+     },
+     {
+      "a": "opt:not extra_key_items"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Route 5 Gate-N",
+   "b": "Route 5 Gate-S",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_pass_guards"
+   }
+  },
+  {
+   "a": "Route 6 Gate-N",
+   "b": "Route 6 Gate-S",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_pass_guards"
+   }
+  },
+  {
+   "a": "Route 7 Gate-W",
+   "b": "Route 7 Gate-E",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_pass_guards"
+   }
+  },
+  {
+   "a": "Route 8 Gate-W",
+   "b": "Route 8 Gate-E",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_pass_guards"
+   }
+  },
+  {
+   "a": "Saffron City",
+   "b": "Route 5-S",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Saffron City",
+   "b": "Route 6-N",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Saffron City",
+   "b": "Route 7-E",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Saffron City",
+   "b": "Route 8-W",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Saffron City",
+   "b": "Saffron City-Copycat",
+   "two_way": true,
+   "rule": {
+    "a": "has:Silph Co Liberated"
+   }
+  },
+  {
+   "a": "Saffron City",
+   "b": "Saffron City-Pidgey",
+   "two_way": true,
+   "rule": {
+    "a": "has:Silph Co Liberated"
+   }
+  },
+  {
+   "a": "Saffron City",
+   "b": "Saffron City-G",
+   "two_way": true,
+   "rule": {
+    "a": "has:Silph Co Liberated"
+   }
+  },
+  {
+   "a": "Saffron City",
+   "b": "Saffron City-Silph",
+   "two_way": true,
+   "rule": {
+    "a": "has:Fuji Saved"
+   }
+  },
+  {
+   "a": "Route 6",
+   "b": "Vermilion City",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Vermilion City",
+   "b": "Vermilion City-G",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "pred:can_surf"
+     },
+     {
+      "a": "pred:can_cut"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Vermilion City",
+   "b": "Vermilion City-Dock",
+   "two_way": true,
+   "rule": {
+    "a": "has:S.S. Ticket"
+   }
+  },
+  {
+   "a": "Vermilion City",
+   "b": "Route 11",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 12-N",
+   "b": "Route 12-S",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Route 12-W",
+   "b": "Route 11-E",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 12-W",
+   "b": "Route 12-N",
+   "two_way": true,
+   "rule": {
+    "a": "has:Poke Flute"
+   }
+  },
+  {
+   "a": "Route 12-W",
+   "b": "Route 12-S",
+   "two_way": true,
+   "rule": {
+    "a": "has:Poke Flute"
+   }
+  },
+  {
+   "a": "Route 12-L",
+   "b": "Lavender Town",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 10-S",
+   "b": "Lavender Town",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 8",
+   "b": "Lavender Town",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Pokemon Tower 6F",
+   "b": "Pokemon Tower 6F-S",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "has:Silph Scope"
+     },
+     {
+      "op": "and",
+      "k": [
+       {
+        "a": "has:Buy Poke Doll"
+       },
+       {
+        "a": "opt:poke_doll_skip"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "a": "Route 7",
+   "b": "Celadon City",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Celadon City",
+   "b": "Celadon City-G",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_cut"
+   }
+  },
+  {
+   "a": "Celadon City",
+   "b": "Route 16-E",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 18 Gate 1F-W",
+   "b": "Route 18 Gate 1F-E",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "has:Bicycle"
+     },
+     {
+      "a": "opt:bicycle_gate_skips==in_logic"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Route 16 Gate 1F-W",
+   "b": "Route 16 Gate 1F-E",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "has:Bicycle"
+     },
+     {
+      "a": "opt:bicycle_gate_skips==in_logic"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Route 16-E",
+   "b": "Route 16-NE",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_cut"
+   }
+  },
+  {
+   "a": "Route 16-E",
+   "b": "Route 16-C",
+   "two_way": true,
+   "rule": {
+    "a": "has:Poke Flute"
+   }
+  },
+  {
+   "a": "Route 17",
+   "b": "Route 16-SW",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 17",
+   "b": "Route 18-W",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Safari Zone Gate-S",
+   "b": "Safari Zone Gate-N",
+   "two_way": false,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "has:Safari Pass"
+     },
+     {
+      "a": "opt:not extra_key_items"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Fuchsia City",
+   "b": "Route 15-W",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Fuchsia City",
+   "b": "Route 18-E",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 15",
+   "b": "Route 14",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 14",
+   "b": "Route 15-N",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_cut"
+   }
+  },
+  {
+   "a": "Route 14",
+   "b": "Route 13",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 13",
+   "b": "Route 13-E",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "pred:can_strength"
+     },
+     {
+      "a": "pred:can_surf"
+     },
+     {
+      "a": "opt:not extra_strength_boulders"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Route 12-S",
+   "b": "Route 13-E",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Fuchsia City",
+   "b": "Route 19-N",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 19-N",
+   "b": "Route 19-S",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Route 20-E",
+   "b": "Route 20-IW",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Route 20-E",
+   "b": "Route 19-S",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Route 20-W",
+   "b": "Cinnabar Island",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Route 20-IE",
+   "b": "Route 20-W",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Route 20-E",
+   "b": "Route 19/20-Water",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Route 20-W",
+   "b": "Route 19/20-Water",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Route 19-S",
+   "b": "Route 19/20-Water",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Safari Zone West-NW",
+   "b": "Safari Zone West",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Safari Zone Center-NW",
+   "b": "Safari Zone Center-C",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Safari Zone Center-NE",
+   "b": "Safari Zone Center-C",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Safari Zone Center-S",
+   "b": "Safari Zone Center-C",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Victory Road 3F-S",
+   "b": "Victory Road 3F",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_strength"
+   }
+  },
+  {
+   "a": "Victory Road 3F-SE",
+   "b": "Victory Road 3F-S",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_strength"
+   }
+  },
+  {
+   "a": "Victory Road 2F-W",
+   "b": "Victory Road 2F-C",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_strength"
+   }
+  },
+  {
+   "a": "Victory Road 2F-NW",
+   "b": "Victory Road 2F-W",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_strength"
+   }
+  },
+  {
+   "a": "Victory Road 2F-C",
+   "b": "Victory Road 2F-SE",
+   "two_way": false,
+   "rule": {
+    "op": "and",
+    "k": [
+     {
+      "a": "pred:can_strength"
+     },
+     {
+      "a": "has:Victory Road Boulder"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Victory Road 1F-S",
+   "b": "Victory Road 1F",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_strength"
+   }
+  },
+  {
+   "a": "Seafoam Islands B4F",
+   "b": "Seafoam Islands B4F-W",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Seafoam Islands B4F-W",
+   "b": "Seafoam Islands B4F",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Seafoam Islands B3F",
+   "b": "Seafoam Islands B3F-SE",
+   "two_way": true,
+   "rule": {
+    "op": "and",
+    "k": [
+     {
+      "a": "pred:can_surf"
+     },
+     {
+      "a": "pred:can_strength"
+     },
+     {
+      "a": "has:Seafoam Exit Boulder"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Viridian City",
+   "b": "Viridian City-N",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "has:Oak's Parcel"
+     },
+     {
+      "a": "opt:old_man==2"
+     },
+     {
+      "a": "pred:can_cut"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Route 11",
+   "b": "Route 11-C",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "pred:can_strength"
+     },
+     {
+      "a": "opt:not extra_strength_boulders"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Cinnabar Island",
+   "b": "Cinnabar Island-G",
+   "two_way": true,
+   "rule": {
+    "a": "has:Secret Key"
+   }
+  },
+  {
+   "a": "Cinnabar Island",
+   "b": "Cinnabar Island-M",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "has:Mansion Key"
+     },
+     {
+      "a": "opt:not extra_key_items"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Route 21",
+   "b": "Cinnabar Island",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Pallet Town",
+   "b": "Route 21",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Celadon Gym",
+   "b": "Celadon Gym-C",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_cut"
+   }
+  },
+  {
+   "a": "Celadon Game Corner",
+   "b": "Celadon Game Corner-Hidden Stairs",
+   "two_way": false,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not extra_key_items"
+     },
+     {
+      "a": "has:Hideout Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Celadon Game Corner-Hidden Stairs",
+   "b": "Celadon Game Corner",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Rocket Hideout B1F-SE",
+   "b": "Rocket Hideout B1F",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Indigo Plateau Lobby",
+   "b": "Indigo Plateau Lobby-N",
+   "two_way": true,
+   "rule": {
+    "op": "and",
+    "k": [
+     {
+      "a": "pred:has_badges(elite_four_badges_condition)"
+     },
+     {
+      "a": "pred:has_pokemon"
+     },
+     {
+      "a": "pred:has_key_items"
+     },
+     {
+      "a": "opt:elite_four_pokedex_condition"
+     },
+     {
+      "a": "opt:require_pokedex"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Rock Tunnel 1F-S 1",
+   "b": "Rock Tunnel 1F-S",
+   "two_way": true,
+   "rule": {
+    "a": "pred:rock_tunnel"
+   }
+  },
+  {
+   "a": "Rock Tunnel 1F-S 2",
+   "b": "Rock Tunnel 1F-S",
+   "two_way": true,
+   "rule": {
+    "a": "pred:rock_tunnel"
+   }
+  },
+  {
+   "a": "Rock Tunnel 1F-NW 1",
+   "b": "Rock Tunnel 1F-NW",
+   "two_way": true,
+   "rule": {
+    "a": "pred:rock_tunnel"
+   }
+  },
+  {
+   "a": "Rock Tunnel 1F-NW 2",
+   "b": "Rock Tunnel 1F-NW",
+   "two_way": true,
+   "rule": {
+    "a": "pred:rock_tunnel"
+   }
+  },
+  {
+   "a": "Rock Tunnel 1F-NE 1",
+   "b": "Rock Tunnel 1F-NE",
+   "two_way": true,
+   "rule": {
+    "a": "pred:rock_tunnel"
+   }
+  },
+  {
+   "a": "Rock Tunnel 1F-NE 2",
+   "b": "Rock Tunnel 1F-NE",
+   "two_way": true,
+   "rule": {
+    "a": "pred:rock_tunnel"
+   }
+  },
+  {
+   "a": "Rock Tunnel B1F-W 1",
+   "b": "Rock Tunnel B1F-W",
+   "two_way": true,
+   "rule": {
+    "a": "pred:rock_tunnel"
+   }
+  },
+  {
+   "a": "Rock Tunnel B1F-W 2",
+   "b": "Rock Tunnel B1F-W",
+   "two_way": true,
+   "rule": {
+    "a": "pred:rock_tunnel"
+   }
+  },
+  {
+   "a": "Rock Tunnel B1F-E 1",
+   "b": "Rock Tunnel B1F-E",
+   "two_way": true,
+   "rule": {
+    "a": "pred:rock_tunnel"
+   }
+  },
+  {
+   "a": "Rock Tunnel B1F-E 2",
+   "b": "Rock Tunnel B1F-E",
+   "two_way": true,
+   "rule": {
+    "a": "pred:rock_tunnel"
+   }
+  },
+  {
+   "a": "Cerulean Cave 1F-SE",
+   "b": "Cerulean Cave 1F-Water",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Cerulean Cave 1F-SW",
+   "b": "Cerulean Cave 1F-Water",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Cerulean Cave 1F-N",
+   "b": "Cerulean Cave 1F-Water",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Cerulean Cave 1F-NE",
+   "b": "Cerulean Cave 1F-Water",
+   "two_way": true,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Pokemon Mansion 3F",
+   "b": "Pokemon Mansion 3F-SE",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Silph Co 2F",
+   "b": "Silph Co 2F-NW",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 2F",
+   "b": "Silph Co 2F-SW",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 3F",
+   "b": "Silph Co 3F-C",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 3F-W",
+   "b": "Silph Co 3F-C",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 4F",
+   "b": "Silph Co 4F-N",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 4F",
+   "b": "Silph Co 4F-W",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 5F",
+   "b": "Silph Co 5F-NW",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 5F",
+   "b": "Silph Co 5F-SW",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 6F",
+   "b": "Silph Co 6F-SW",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 7F",
+   "b": "Silph Co 7F-E",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 7F-SE",
+   "b": "Silph Co 7F-E",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 8F",
+   "b": "Silph Co 8F-W",
+   "two_way": false,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 8F-W",
+   "b": "Silph Co 8F",
+   "two_way": false,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 9F",
+   "b": "Silph Co 9F-SW",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 9F-NW",
+   "b": "Silph Co 9F-SW",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 10F",
+   "b": "Silph Co 10F-SE",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co 11F-W",
+   "b": "Silph Co 11F-C",
+   "two_way": true,
+   "rule": {
+    "a": "pred:card_key"
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-1F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-2F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-3F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-4F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-5F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-6F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-7F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-8F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-9F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-10F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Silph Co Elevator",
+   "b": "Silph Co Elevator-11F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Rocket Hideout Elevator",
+   "b": "Rocket Hideout Elevator-B1F",
+   "two_way": true,
+   "rule": {
+    "a": "has:Lift Key"
+   }
+  },
+  {
+   "a": "Rocket Hideout Elevator",
+   "b": "Rocket Hideout Elevator-B2F",
+   "two_way": true,
+   "rule": {
+    "a": "has:Lift Key"
+   }
+  },
+  {
+   "a": "Rocket Hideout Elevator",
+   "b": "Rocket Hideout Elevator-B4F",
+   "two_way": true,
+   "rule": {
+    "a": "has:Lift Key"
+   }
+  },
+  {
+   "a": "Celadon Department Store Elevator",
+   "b": "Celadon Department Store Elevator-1F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Celadon Department Store Elevator",
+   "b": "Celadon Department Store Elevator-2F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Celadon Department Store Elevator",
+   "b": "Celadon Department Store Elevator-3F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Celadon Department Store Elevator",
+   "b": "Celadon Department Store Elevator-4F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Celadon Department Store Elevator",
+   "b": "Celadon Department Store Elevator-5F",
+   "two_way": true,
+   "rule": {
+    "op": "or",
+    "k": [
+     {
+      "a": "opt:not all_elevators_locked"
+     },
+     {
+      "a": "has:Lift Key"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Route 23-N",
+   "b": "Indigo Plateau",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Cerulean City-Water",
+   "b": "Cerulean City-Cave",
+   "two_way": true,
+   "rule": null
+  },
+  {
+   "a": "Cerulean City-Cave",
+   "b": "Cerulean City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Cerulean City-Badge House Backyard",
+   "b": "Cerulean City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Cerulean City-T",
+   "b": "Cerulean City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Fuchsia City-Good Rod House Backyard",
+   "b": "Fuchsia City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Saffron City-G",
+   "b": "Saffron City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Saffron City-Pidgey",
+   "b": "Saffron City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Saffron City-Silph",
+   "b": "Saffron City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Saffron City-Copycat",
+   "b": "Saffron City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Celadon City-G",
+   "b": "Celadon City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Vermilion City-G",
+   "b": "Vermilion City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Vermilion City-Dock",
+   "b": "Vermilion City",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Cinnabar Island-G",
+   "b": "Cinnabar Island",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Cinnabar Island-M",
+   "b": "Cinnabar Island",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_fly"
+   }
+  },
+  {
+   "a": "Seafoam Islands 1F",
+   "b": "Seafoam Islands B1F",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Seafoam Islands 1F",
+   "b": "Seafoam Islands B1F-NE",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Seafoam Islands B1F",
+   "b": "Seafoam Islands B2F-NW",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Seafoam Islands B1F-NE",
+   "b": "Seafoam Islands B2F-NE",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Seafoam Islands B2F-NW",
+   "b": "Seafoam Islands B3F",
+   "two_way": false,
+   "rule": {
+    "op": "and",
+    "k": [
+     {
+      "a": "pred:can_strength"
+     },
+     {
+      "a": "has:Seafoam Exit Boulder"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Seafoam Islands B2F-NE",
+   "b": "Seafoam Islands B3F",
+   "two_way": false,
+   "rule": {
+    "op": "and",
+    "k": [
+     {
+      "a": "pred:can_strength"
+     },
+     {
+      "a": "has:Seafoam Exit Boulder"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Seafoam Islands B2F-NW",
+   "b": "Seafoam Islands B3F-SE",
+   "two_way": false,
+   "rule": {
+    "op": "and",
+    "k": [
+     {
+      "a": "pred:can_strength"
+     },
+     {
+      "a": "has:Seafoam Exit Boulder"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Seafoam Islands B2F-NE",
+   "b": "Seafoam Islands B3F-SE",
+   "two_way": false,
+   "rule": {
+    "op": "and",
+    "k": [
+     {
+      "a": "pred:can_strength"
+     },
+     {
+      "a": "has:Seafoam Exit Boulder"
+     }
+    ]
+   }
+  },
+  {
+   "a": "Seafoam Islands B2F-NW",
+   "b": "Seafoam Islands B4F-W",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Seafoam Islands B2F-NE",
+   "b": "Seafoam Islands B4F-W",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Seafoam Islands B3F",
+   "b": "Seafoam Islands B4F",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Seafoam Islands B3F",
+   "b": "Seafoam Islands B4F-W",
+   "two_way": false,
+   "rule": {
+    "a": "pred:can_surf"
+   }
+  },
+  {
+   "a": "Pokemon Mansion 3F-SE",
+   "b": "Pokemon Mansion 2F",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Pokemon Mansion 3F-SE",
+   "b": "Pokemon Mansion 1F-SE",
+   "two_way": false,
+   "rule": null
+  },
+  {
+   "a": "Victory Road 3F-S",
+   "b": "Victory Road 2F-C",
+   "two_way": false,
+   "rule": null
+  }
+ ],
+ "outdoor_bases": [
+  "Celadon City",
+  "Cerulean City",
+  "Cinnabar Island",
+  "Fuchsia City",
+  "Indigo Plateau",
+  "Lavender Town",
+  "Pallet Town",
+  "Pewter City",
+  "Route 1",
+  "Route 10",
+  "Route 11",
+  "Route 12",
+  "Route 13",
+  "Route 14",
+  "Route 15",
+  "Route 16",
+  "Route 17",
+  "Route 18",
+  "Route 19",
+  "Route 2",
+  "Route 20",
+  "Route 21",
+  "Route 22",
+  "Route 23",
+  "Route 24",
+  "Route 25",
+  "Route 3",
+  "Route 4",
+  "Route 5",
+  "Route 6",
+  "Route 7",
+  "Route 8",
+  "Route 9",
+  "Safari Zone Center",
+  "Safari Zone East",
+  "Safari Zone North",
+  "Safari Zone West",
+  "Saffron City",
+  "Vermilion City",
+  "Viridian City"
+ ]
+}

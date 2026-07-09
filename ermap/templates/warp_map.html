@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokemon R/B Entrance Rando Map</title>
+<style>
+  :root{
+    --bg:#0f1320; --panel:#171c2e; --panel2:#1f2740; --line:#2c3654;
+    --text:#e6e9f5; --muted:#9aa3c0; --accent:#5ab0ff; --good:#48d18b; --warn:#ffb454;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:Segoe UI,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);font-size:14px}
+  header{padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  header .meta{color:var(--muted);font-size:12px}
+  header .tabs{margin-left:auto;display:flex;gap:6px}
+  .tabbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);
+    padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px}
+  .tabbtn.active{background:var(--accent);color:#04122a;border-color:var(--accent);font-weight:600}
+  #wrap{display:flex;height:calc(100% - 49px)}
+  #side{width:300px;min-width:240px;border-right:1px solid var(--line);
+    background:var(--panel);display:flex;flex-direction:column}
+  #search{margin:10px;padding:8px 10px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:6px;color:var(--text);font-size:13px}
+  #search::placeholder{color:var(--muted)}
+  #list{overflow:auto;flex:1;padding:0 6px 10px}
+  .grp{margin:6px 0 2px;padding:4px 8px;color:var(--muted);font-size:11px;
+    text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0;background:var(--panel)}
+  .reg{padding:5px 10px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:8px}
+  .reg:hover{background:var(--panel2)}
+  .reg.sel{background:var(--accent);color:#04122a;font-weight:600}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  #main{flex:1;position:relative;overflow:hidden}
+  #detail{position:absolute;inset:0;overflow:auto;padding:18px 22px;display:block}
+  #detail h2{margin:0 0 2px;font-size:20px}
+  #detail .sub{color:var(--muted);margin-bottom:16px;font-size:12px}
+  .col{display:flex;gap:24px;flex-wrap:wrap}
+  .box{flex:1;min-width:320px}
+  .box h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:6px;margin:0 0 8px}
+  .warp{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;margin:3px 0;
+    background:var(--panel2)}
+  .warp:hover{outline:1px solid var(--line)}
+  .door{font-family:Consolas,monospace;font-size:12px;color:var(--warn);
+    background:#0c1020;padding:2px 6px;border-radius:4px;white-space:nowrap}
+  .arrow{color:var(--muted)}
+  .warrow{color:var(--good);font-weight:700;width:16px;text-align:center}
+  .req{font-size:11px;color:#04122a;background:var(--good);padding:1px 6px;border-radius:8px;margin-left:4px}
+  .target{cursor:pointer;color:var(--accent);text-decoration:none;font-weight:600}
+  .target:hover{text-decoration:underline}
+  .empty{color:var(--muted);font-style:italic;padding:4px}
+  .legendline{color:var(--muted);font-size:12px;margin-bottom:14px;line-height:1.5}
+  /* graph */
+  #graphpane{position:absolute;inset:0;display:none}
+  #graphpane.show{display:block}
+  #detail.hide{display:none}
+  svg{width:100%;height:100%;display:block;cursor:grab}
+  svg.grab{cursor:grabbing}
+  .edge{stroke:#39456b;stroke-width:1;fill:none}
+  .edge.hl{stroke:var(--accent);stroke-width:2.2}
+  .edge.hlin{stroke:var(--good);stroke-width:2.2}
+  .walk{stroke:#586089;stroke-width:1.4;stroke-dasharray:4 3;fill:none;opacity:.55}
+  .walk.hl{stroke:#e8edff;stroke-width:2.4;stroke-dasharray:none;opacity:1}
+  .walk.dim{opacity:.05}
+  .node circle{stroke:#0a0e1a;stroke-width:1.2;cursor:pointer}
+  .node text{font-size:8px;fill:var(--text);pointer-events:none;
+    paint-order:stroke;stroke:#0a0e1a;stroke-width:2.4px}
+  .node.dim{opacity:.12}
+  .node.unreach circle{opacity:.18}
+  .node.unreach text{opacity:.18}
+  .edge.dim{opacity:.05}
+  .walk.locked{stroke:#7a4a2a;stroke-dasharray:2 4;opacity:.4}
+  .edge.route{stroke:#ffd54a;stroke-width:3;opacity:1}
+  .walk.route{stroke:#ffd54a;stroke-width:3;stroke-dasharray:none;opacity:1}
+  .flyline{stroke:#ffd54a;stroke-width:2;stroke-dasharray:7 5;opacity:.85}
+  .node.route circle{stroke:#ffd54a;stroke-width:2.5;opacity:1}
+  .node.route text{opacity:1}
+  .node.routeend circle{stroke:#fff;stroke-width:3}
+  #ginfo{position:absolute;left:12px;top:12px;background:rgba(15,19,32,.85);
+    border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-width:300px;font-size:12px}
+  #ginfo b{color:var(--accent)}
+  #glegend{position:absolute;right:12px;top:12px;background:rgba(15,19,32,.85);
+    border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:80%;
+    overflow:auto;font-size:11px}
+  #glegend div{display:flex;align-items:center;gap:6px;margin:2px 0}
+  .hint{color:var(--muted);font-size:11px;margin-top:8px}
+  kbd{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+  /* tracker bar */
+  #tracker{background:var(--panel);border-bottom:1px solid var(--line);padding:7px 14px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .trkrow{display:flex;gap:14px;flex-wrap:wrap;flex:1;align-items:center}
+  .trkcat{display:flex;align-items:center;gap:5px}
+  .trkcat .cl{color:var(--muted);font-size:10px;text-transform:uppercase;margin-right:2px}
+  .chip{cursor:pointer;user-select:none;font-size:12px;padding:3px 9px;border-radius:13px;
+    border:1px solid var(--line);background:var(--panel2);color:var(--muted);white-space:nowrap}
+  .chip.on{background:var(--good);color:#04122a;border-color:var(--good);font-weight:600}
+  .trkside{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted)}
+  .badges button{width:22px;height:22px;border-radius:4px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--text);cursor:pointer;font-size:14px;line-height:1}
+  .badges #badgeVal{display:inline-block;min-width:18px;text-align:center;color:var(--text);
+    font-weight:600;margin:0 2px}
+  .reachtog{display:flex;align-items:center;gap:5px;cursor:pointer}
+  /* locked / unreachable states */
+  .warp.locked{opacity:.8}
+  .warp.locked .door,.warp.locked .target{text-decoration:line-through;opacity:.5}
+  .lock{color:var(--warn);font-size:11px;margin-left:auto;white-space:nowrap}
+  .lock .need{color:var(--warn);font-weight:600}
+  .reg.unreach{opacity:.32}
+  .target.unreach{opacity:.45;font-style:italic}
+  .reachbanner{font-size:12px;padding:6px 10px;border-radius:6px;margin-bottom:12px}
+  .reachbanner.ok{background:rgba(72,209,139,.15);color:var(--good);border:1px solid rgba(72,209,139,.4)}
+  .reachbanner.no{background:rgba(255,180,84,.13);color:var(--warn);border:1px solid rgba(255,180,84,.4)}
+  /* route pane */
+  #routepane{position:absolute;inset:0;overflow:auto;padding:18px 22px;display:none}
+  #routepane.show{display:block}
+  .routeform h2{margin:0 0 10px;font-size:18px}
+  .rfields{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+  .rfields label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)}
+  .rfields input{margin-top:2px;padding:7px 9px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:6px;color:var(--text);font-size:13px;min-width:230px}
+  .rfields input.focusbox{border-color:var(--accent)}
+  #rGo{background:var(--accent);color:#04122a;border-color:var(--accent);font-weight:600}
+  .rhint{color:var(--muted);font-size:11px;margin-top:8px}
+  #routeout{margin-top:18px}
+  .routesum{font-size:13px;margin-bottom:12px;padding:8px 12px;border-radius:6px}
+  .routesum.ok{background:rgba(72,209,139,.13);color:var(--good);border:1px solid rgba(72,209,139,.35)}
+  .routesum.partial{background:rgba(255,180,84,.12);color:var(--warn);border:1px solid rgba(255,180,84,.35)}
+  .routesum.no{background:rgba(230,80,80,.12);color:#ff9b9b;border:1px solid rgba(230,80,80,.35)}
+  .step{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:6px;
+    background:var(--panel2);margin:5px 0}
+  .step .num{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);
+    color:#04122a;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .step.blocked .num{background:var(--warn)}
+  .step .body{flex:1}
+  .step .via{font-family:Consolas,monospace;font-size:12px;color:var(--warn);
+    background:#0c1020;padding:1px 6px;border-radius:4px}
+  .step .kind{font-size:11px;color:var(--muted);text-transform:uppercase;margin-left:6px}
+  .step .needtag{color:var(--warn);font-size:12px;margin-left:6px}
+  .step a.target{cursor:pointer}
+  /* access check */
+  #accesspane{position:absolute;inset:0;overflow:auto;padding:18px 22px;display:none}
+  #accesspane.show{display:block}
+  .ahint{color:var(--muted);font-size:12px;margin-bottom:10px;line-height:1.5}
+  #aIn{width:100%;min-height:120px;resize:vertical;background:var(--panel2);
+    border:1px solid var(--line);border-radius:6px;color:var(--text);font-size:12px;
+    font-family:Consolas,monospace;padding:9px}
+  .abtns{display:flex;align-items:center;gap:14px;margin-top:8px;font-size:12px;color:var(--muted)}
+  #aGo{background:var(--accent);color:#04122a;border-color:var(--accent);font-weight:600}
+  #aSummary{font-weight:600}
+  #accessout{margin-top:16px}
+  .acc{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:6px;
+    margin:3px 0;background:var(--panel2);font-size:13px}
+  .acc .mark{flex:none;width:20px;text-align:center;font-weight:700}
+  .acc.get{border-left:3px solid var(--good)}
+  .acc.get .mark{color:var(--good)}
+  .acc.no{border-left:3px solid var(--warn)}
+  .acc.no .mark{color:var(--warn)}
+  .acc.unk{border-left:3px solid var(--muted);opacity:.8}
+  .acc.unk .mark{color:var(--muted)}
+  .acc .loc{font-weight:600}
+  .acc .item{color:var(--muted)}
+  .acc .rg{margin-left:auto;font-size:11px;color:var(--muted)}
+  .acc .rg a{color:var(--accent);cursor:pointer}
+  /* collection plan */
+  #planout{margin-top:14px}
+  #planout:empty{display:none}
+  .plansum{font-size:13px;margin-bottom:10px;padding:8px 12px;border-radius:6px;
+    background:rgba(90,176,255,.1);color:var(--accent);border:1px solid rgba(90,176,255,.35)}
+  .stop{margin:6px 0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .stophead{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--panel2)}
+  .stophead .sn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--good);
+    color:#04122a;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .stophead .rn{font-weight:600;cursor:pointer;color:var(--accent)}
+  .stophead .gi{color:var(--muted);font-size:12px}
+  .stop ul.items{margin:0;padding:6px 10px 8px 44px;list-style:disc}
+  .stop ul.items li{font-size:12px;color:var(--text);margin:2px 0}
+  .stop ul.items .who{color:var(--muted)}
+  .stop details{padding:4px 10px 8px 44px}
+  .stop details summary{cursor:pointer;color:var(--muted);font-size:12px}
+  .resettag{color:var(--accent);font-weight:600}
+  .stop details .leg{font-size:12px;color:var(--text);margin:3px 0;padding-left:8px}
+  .stop details .leg .via{font-family:Consolas,monospace;color:var(--warn);background:#0c1020;
+    padding:1px 5px;border-radius:4px}
+  .plandrop{margin-top:10px;font-size:12px;color:var(--warn);padding:8px 10px;
+    border:1px solid rgba(255,180,84,.35);border-radius:6px;background:rgba(255,180,84,.08)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pokémon R/B Entrance-Rando Map</h1>
+  <div class="meta" id="hmeta"></div>
+  <div class="tabs">
+    <button class="tabbtn active" id="tabExplore">Explorer</button>
+    <button class="tabbtn" id="tabRoute">Route</button>
+    <button class="tabbtn" id="tabAccess">Access Check</button>
+    <button class="tabbtn" id="tabGraph">Graph</button>
+  </div>
+</header>
+<div id="tracker">
+  <div class="trkrow" id="trkitems"></div>
+  <div class="trkside">
+    <label class="badges">Badges
+      <button id="badgeMinus">–</button><span id="badgeVal">0</span><button id="badgePlus">+</button>
+    </label>
+    <label class="reachtog"><input type="checkbox" id="reachToggle" checked> dim unreachable</label>
+    <button id="trkReset" class="tabbtn">Reset</button>
+  </div>
+</div>
+<div id="wrap">
+  <div id="side">
+    <input id="search" placeholder="Search regions…" autocomplete="off">
+    <div id="list"></div>
+  </div>
+  <div id="main">
+    <div id="detail"></div>
+    <div id="routepane">
+      <div class="routeform">
+        <h2>Find a route</h2>
+        <div class="rfields">
+          <label>From <input id="rFrom" list="regionlist" placeholder="region you're at"></label>
+          <label>To <input id="rTo" list="regionlist" placeholder="region you want"></label>
+          <button id="rGo" class="tabbtn">Find route →</button>
+          <button id="rSwap" class="tabbtn" title="swap">⇅</button>
+        </div>
+        <div class="rhint">Routes use your current items (top bar). Tip: click any
+          region in the left list to drop it into the focused box.</div>
+      </div>
+      <div id="routeout"></div>
+    </div>
+    <div id="accesspane">
+      <div class="routeform">
+        <h2>Access check</h2>
+        <div class="ahint">Paste spoiler-style lines (one per location). It tells you
+          which are <b>reachable right now</b> with your current items — region access
+          only (it ignores itemfinder / hidden-item / field-move rules on the check itself).</div>
+        <textarea id="aIn" spellcheck="false" placeholder="Route 3 - Lass 2 (Jake13Snake_PRB): Power Bracelet (UselessLinkOoS)
+Cerulean Cave 1F - Item (Jake13Snake_PRB): Ultra Ball (Broney)"></textarea>
+        <div class="abtns">
+          <button id="aGo" class="tabbtn">Check access</button>
+          <label class="reachtog"><input type="checkbox" id="aOnlyGet"> show only gettable</label>
+          <span id="aSummary"></span>
+        </div>
+        <div class="abtns plan">
+          <label>Collection route — start at
+            <input id="pStart" list="regionlist" placeholder="source region (default Pallet Town)"></label>
+          <button id="pGo" class="tabbtn">Plan a route to collect them →</button>
+          <span id="pSummary"></span>
+        </div>
+      </div>
+      <div id="planout"></div>
+      <div id="accessout"></div>
+    </div>
+    <div id="graphpane">
+      <svg id="svg"></svg>
+      <div id="ginfo"></div>
+      <div id="glegend"></div>
+    </div>
+  </div>
+</div>
+<datalist id="regionlist"></datalist>
+<script>
+const DATA = /*__DATA__*/;
+const R = DATA.regions, COLORS = DATA.areaColors;
+const names = Object.keys(R).sort();
+let selected = null;
+
+/* ---------- header ---------- */
+const opt = DATA.options || {};
+document.getElementById('hmeta').textContent =
+  `Seed ${DATA.seed||'?'} · ${DATA.player} · ` +
+  Object.entries(opt).map(([k,v])=>`${k}: ${v}`).join(' · ');
+
+/* ====================================================================
+   ITEM TRACKER + REACHABILITY
+   ==================================================================== */
+const LSKEY = 'rb_er_tracker_'+(DATA.seed||'x');
+let ITEMS = new Set(), BADGES = 0, reachDim = true;
+let REACH = new Set();
+
+(function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(LSKEY)||'{}');
+    if(s.items) ITEMS = new Set(s.items);
+    if(typeof s.badges==='number') BADGES = s.badges;
+    if(typeof s.reachDim==='boolean') reachDim = s.reachDim;
+  }catch(e){}
+})();
+function saveState(){
+  try{ localStorage.setItem(LSKEY, JSON.stringify(
+    {items:[...ITEMS], badges:BADGES, reachDim})); }catch(e){}
+}
+
+/* rule evaluation: rule==null -> open; {item}/{badge}; {op,k} */
+function evalRule(rule){
+  if(rule==null) return true;
+  if(rule===false) return false;
+  if(rule.c===false) return false;
+  if('item' in rule) return ITEMS.has(rule.item);
+  if('badge' in rule) return BADGES >= rule.badge;
+  if(rule.op==='or') return rule.k.some(evalRule);
+  if(rule.op==='and') return rule.k.every(evalRule);
+  return true;
+}
+/* list the missing requirements of an unmet rule (for the tooltip) */
+function missing(rule){
+  if(evalRule(rule)) return [];
+  if(rule==null) return [];
+  if('item' in rule) return [rule.item];
+  if('badge' in rule) return [rule.badge+' badges'];
+  if(rule.op==='or'){ // need any one - show all options
+    const o=[]; rule.k.forEach(k=>o.push(...missing(k))); return o.length?['('+o.join(' or ')+')']:[];
+  }
+  if(rule.op==='and'){ const o=[]; rule.k.forEach(k=>{if(!evalRule(k))o.push(...missing(k));}); return o; }
+  return [];
+}
+
+/* directed adjacency for reachability: door warps (free) + walk edges (ruled) */
+let ADJ = {};
+(function buildAdj(){
+  for(const n of names) ADJ[n]=[];
+  for(const w of DATA.warps) ADJ[w.s].push({to:w.d, rule:w.rule||null, kind:'door', via:w.l});
+  for(const e of (DATA.walks||[])){
+    ADJ[e.a].push({to:e.b, rule:e.rule, kind:'walk', via:null});
+    if(e.two) ADJ[e.b].push({to:e.a, rule:e.rule, kind:'walk', via:null});
+  }
+})();
+const TOWNS = new Set(['Pallet Town','Viridian City','Pewter City','Cerulean City',
+  'Lavender Town','Vermilion City','Celadon City','Fuchsia City','Cinnabar Island',
+  'Saffron City','Indigo Plateau']);
+let FLY_ANCHORS = new Set();   // towns you can Fly to
+function computeReach(){
+  const seen=new Set(), q=[];
+  const add=s=>{ if(R[s] && !seen.has(s)){ seen.add(s); q.push(s); } };
+  for(const s of (DATA.start||['Pallet Town'])) add(s);
+  const canFly = ITEMS.has('Fly');
+  // Free-fly / Town-map-fly grant a town as a fly destination WITHOUT visiting,
+  // but you still need Fly (and Town Map). These can unlock otherwise-cut-off
+  // regions, so they seed reachability when available.
+  if(canFly){
+    if(DATA.freeFly) add(DATA.freeFly);
+    if(DATA.townMapFly && ITEMS.has('Town Map')) add(DATA.townMapFly);
+  }
+  while(q.length){
+    const cur=q.pop();
+    for(const e of ADJ[cur]) if(!seen.has(e.to) && evalRule(e.rule)){seen.add(e.to);q.push(e.to);}
+  }
+  REACH=seen;
+  // Towns you can fly to = every town you've reached (on foot or via a grant).
+  // Used only for 1-step pathfinding shortcuts.
+  FLY_ANCHORS = new Set();
+  if(canFly){ for(const t of TOWNS) if(seen.has(t)) FLY_ANCHORS.add(t); }
+}
+function reachable(n){ return !reachDim || REACH.has(n); }
+
+/* you can only Fly from outdoors (towns/routes/Safari), per the apworld */
+const OUTDOOR = new Set(DATA.outdoorBases||[]);
+function isOutdoor(node){ return OUTDOOR.has(node.split('-')[0]); }
+
+/* neighbours for PATHFINDING (route + planner): real edges, plus a 1-step Fly
+   hop to every reachable town when you hold Fly and are standing outdoors.
+   computeReach itself never uses these (fly adds no reachability). */
+function neighbors(node){
+  if(!FLY_ANCHORS.size || !isOutdoor(node)) return ADJ[node];
+  const out=ADJ[node].slice();
+  for(const t of FLY_ANCHORS) if(t!==node) out.push({to:t, rule:null, kind:'fly', via:null});
+  return out;
+}
+
+/* ---------- route finding (BFS shortest hop) ----------
+   respectItems=true  -> only traverse edges usable with current items
+   respectItems=false -> ignore gates (used to show what you'd still need) */
+function findRoute(from, to, respectItems){
+  if(!R[from] || !R[to]) return null;
+  if(from===to) return [];
+  const prev={}, seen=new Set([from]), q=[from];
+  while(q.length){
+    const cur=q.shift();
+    for(const e of neighbors(cur)){
+      if(seen.has(e.to)) continue;
+      if(respectItems && !evalRule(e.rule)) continue;
+      prev[e.to]={from:cur, edge:e}; seen.add(e.to);
+      if(e.to===to){
+        const steps=[]; let n=to;
+        while(n!==from){ const p=prev[n]; steps.unshift({from:p.from, to:n, edge:p.edge}); n=p.from; }
+        return steps;
+      }
+      q.push(e.to);
+    }
+  }
+  return null;
+}
+
+/* tracker UI */
+function buildTracker(){
+  const row=document.getElementById('trkitems'); row.innerHTML='';
+  for(const cat of (DATA.tracker||[])){
+    const box=document.createElement('div'); box.className='trkcat';
+    box.innerHTML=`<span class="cl">${esc(cat.cat)}</span>`;
+    for(const it of cat.items){
+      const c=document.createElement('span'); c.className='chip'+(ITEMS.has(it)?' on':'');
+      c.textContent=it; c.onclick=()=>{ ITEMS.has(it)?ITEMS.delete(it):ITEMS.add(it);
+        c.classList.toggle('on'); refresh(); };
+      box.appendChild(c);
+    }
+    row.appendChild(box);
+  }
+  document.getElementById('badgeVal').textContent=BADGES;
+  document.getElementById('reachToggle').checked=reachDim;
+}
+function refresh(){
+  computeReach(); saveState();
+  buildList(document.getElementById('search').value);
+  if(selected) select(selected);
+  if(graphReady) applyReach();
+  if(rFrom && rFrom.value && rTo.value) runRoute();  // recompute active route
+  if(document.getElementById('aIn').value.trim()) runAccess();  // refresh access list
+  if(document.getElementById('planout').innerHTML.trim()) planRoute();  // refresh plan
+}
+document.getElementById('badgePlus').onclick=()=>{BADGES=Math.min(8,BADGES+1);document.getElementById('badgeVal').textContent=BADGES;refresh();};
+document.getElementById('badgeMinus').onclick=()=>{BADGES=Math.max(0,BADGES-1);document.getElementById('badgeVal').textContent=BADGES;refresh();};
+document.getElementById('reachToggle').onchange=e=>{reachDim=e.target.checked;refresh();};
+document.getElementById('trkReset').onclick=()=>{ITEMS=new Set();BADGES=0;document.getElementById('badgeVal').textContent=0;buildTracker();refresh();};
+
+/* ---------- route finder UI ---------- */
+let routePath=null, lastFocusBox='rFrom';
+(function fillDatalist(){
+  const dl=document.getElementById('regionlist');
+  dl.innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+})();
+const rFrom=document.getElementById('rFrom'), rTo=document.getElementById('rTo');
+rFrom.addEventListener('focus',()=>{lastFocusBox='rFrom';markFocus();});
+rTo.addEventListener('focus',()=>{lastFocusBox='rTo';markFocus();});
+function markFocus(){ rFrom.classList.toggle('focusbox',lastFocusBox==='rFrom');
+  rTo.classList.toggle('focusbox',lastFocusBox==='rTo'); }
+document.getElementById('rSwap').onclick=()=>{const t=rFrom.value;rFrom.value=rTo.value;rTo.value=t;runRoute();};
+document.getElementById('rGo').onclick=runRoute;
+rFrom.addEventListener('keydown',e=>{if(e.key==='Enter')runRoute();});
+rTo.addEventListener('keydown',e=>{if(e.key==='Enter')runRoute();});
+
+function stepLine(s, idx, satisfied){
+  const e=s.edge;
+  const blocked = !satisfied;
+  const via = e.kind==='door'
+    ? `take door <span class="via">${esc(e.via)}</span> <span class="kind">warp</span>`
+    : e.kind==='fly'
+    ? `<span class="via">✈ Fly</span> <span class="kind">fly</span>`
+    : `walk <span class="kind">overworld</span>`;
+  const need = (!evalRule(e.rule))
+    ? `<span class="needtag">🔒 needs ${esc(missing(e.rule).join(', '))}</span>` : '';
+  return `<div class="step${blocked?' blocked':''}"><div class="num">${idx}</div>`+
+    `<div class="body">From <a class="target" onclick="select('${js(s.from)}')">${esc(s.from)}</a>, `+
+    `${via} → <a class="target" onclick="select('${js(s.to)}')">${esc(s.to)}</a>${need}</div></div>`;
+}
+
+function runRoute(){
+  const from=rFrom.value.trim(), to=rTo.value.trim();
+  const out=document.getElementById('routeout');
+  routePath=null;
+  if(!R[from] || !R[to]){
+    out.innerHTML=`<div class="routesum no">Pick a valid From and To region (start typing for suggestions).</div>`;
+    if(graphReady) drawRoute(); return;
+  }
+  if(from===to){ out.innerHTML=`<div class="routesum ok">You're already there.</div>`; return; }
+
+  let steps=findRoute(from,to,true), partial=false, need=new Set();
+  if(!steps){                       // no route with current items - try ignoring gates
+    steps=findRoute(from,to,false); partial=true;
+    if(steps) steps.forEach(s=>{ if(!evalRule(s.edge.rule)) missing(s.edge.rule).forEach(x=>need.add(x)); });
+  }
+  if(!steps){
+    out.innerHTML=`<div class="routesum no">No route exists from <b>${esc(from)}</b> to `+
+      `<b>${esc(to)}</b> at all — even ignoring items. (Decoupled doors can be one-way, `+
+      `so a path may only exist in the other direction.)</div>`;
+    routePath=null; if(graphReady) drawRoute(); return;
+  }
+  routePath=[from, ...steps.map(s=>s.to)];
+  const cls = partial ? 'partial' : 'ok';
+  const head = partial
+    ? `Route found, but some steps are locked — you still need: `+
+      `<b>${esc([...need].join(', '))||'(an event/condition)'}</b>. ${steps.length} step(s):`
+    : `✓ Reachable in ${steps.length} step(s) with your current items:`;
+  out.innerHTML=`<div class="routesum ${cls}">${head}</div>`+
+    steps.map((s,i)=>stepLine(s,i+1,!partial || evalRule(s.edge.rule))).join('')+
+    `<div class="rhint">Switch to the Graph tab to see this path highlighted in gold.</div>`;
+  if(graphReady) drawRoute();
+}
+
+/* ---------- access check ---------- */
+const LOCMAP = DATA.locmap || {};
+function locToRegion(loc){
+  if(LOCMAP[loc]) return LOCMAP[loc];
+  // tolerate trailing whitespace / case already handled by exact map
+  return null;
+}
+/* is the REGION reachable? (door/walk access only) */
+function regionReachable(region){
+  if(region==null) return null;
+  if(R[region]) return REACH.has(region);
+  const base = region.split('-')[0];
+  const matches = names.filter(n => n===base || n.startsWith(base+'-'));
+  if(!matches.length) return null;
+  return matches.some(n=>REACH.has(n));
+}
+/* item-specific CHECK restriction for a location (beyond region access).
+   Extensible: add more name-pattern -> item rules here over time. */
+const SET = DATA.settings || {};
+function checkReq(loc){
+  if(loc.includes('Hidden Item')){
+    const reqs=[];
+    if(SET.require_item_finder) reqs.push({item:'Item Finder'});
+    if(loc.startsWith('Celadon Game Corner')) reqs.push({item:'Coin Case'});
+    if(reqs.length===1) return reqs[0];
+    if(reqs.length>1) return {op:'and',k:reqs};
+  }
+  return null;
+}
+/* combined status for a location: 'get' | 'no' | 'unk' */
+function regionStatus(region){            // kept for back-compat (region only)
+  const r=regionReachable(region); return r==null?'unk':(r?'get':'no');
+}
+function locStatus(loc, region){
+  const r=regionReachable(region);
+  if(r==null) return {st:'unk'};
+  if(!r) return {st:'no', why:'region'};
+  const req=checkReq(loc);
+  if(req && !evalRule(req)) return {st:'no', why:'item', need:missing(req)};
+  return {st:'get'};
+}
+function parseAccessLine(line){
+  const m = line.match(/^(.+?) \(([^)]+)\):\s*(.+)$/);
+  if(!m) return null;
+  const loc=m[1].trim(), owner=m[2].trim();
+  const rm = m[3].match(/^(.+?)(?:\s*\(([^)]+)\))?\s*$/);
+  return {loc, owner, item:(rm?rm[1].trim():m[3].trim()), who:(rm?rm[2]:null)};
+}
+function runAccess(){
+  const out=document.getElementById('accessout');
+  const onlyGet=document.getElementById('aOnlyGet').checked;
+  const lines=document.getElementById('aIn').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  let get=0,no=0,unk=0,bad=0;
+  const rows=[];
+  for(const line of lines){
+    const p=parseAccessLine(line);
+    if(!p){ bad++; rows.push(`<div class="acc unk"><span class="mark">?</span>`+
+      `<span class="loc">${esc(line)}</span><span class="rg">unrecognised line</span></div>`); continue; }
+    const region=locToRegion(p.loc);
+    const r=locStatus(p.loc, region); const st=r.st;
+    if(st==='get')get++; else if(st==='no')no++; else unk++;
+    if(onlyGet && st!=='get') continue;
+    const mark = st==='get'?'✓' : st==='no'?'✗' : '?';
+    let rg;
+    if(region==null) rg=`<span class="rg">location not recognised</span>`;
+    else if(r.why==='item') rg=`<span class="rg" style="color:var(--warn)">reachable, need ${esc((r.need||[]).join(', '))}</span>`;
+    else rg=`<span class="rg">in <a onclick="select('${js(R[region]?region:region.split('-')[0])}')">${esc(region)}</a></span>`;
+    const itm = p.item ? `<span class="item">${esc(p.item)}${p.who?' → '+esc(p.who):''}</span>` : '';
+    rows.push(`<div class="acc ${st}"><span class="mark">${mark}</span>`+
+      `<span class="loc">${esc(p.loc)}</span> ${itm} ${rg}</div>`);
+  }
+  document.getElementById('aSummary').innerHTML =
+    `<span style="color:var(--good)">✓ ${get} gettable</span> · `+
+    `<span style="color:var(--warn)">✗ ${no} not yet</span>`+
+    (unk?` · <span style="color:var(--muted)">? ${unk} unknown</span>`:'')+
+    (bad?` · ${bad} unparsed`:'');
+  out.innerHTML = rows.join('') || '<div class="empty">Paste some location lines above and hit “Check access”.</div>';
+}
+document.getElementById('aGo').onclick=runAccess;
+document.getElementById('aOnlyGet').onchange=()=>{ if(document.getElementById('aIn').value.trim()) runAccess(); };
+
+/* ---------- collection-route planner (approximate covering tour) ----------
+   Directed graph + your items. Distinct reachable target regions become stops;
+   nearest-neighbour + or-opt over BFS shortest paths; dead-end stops are dropped. */
+function resolveNode(region){
+  if(region==null) return null;
+  if(R[region] && REACH.has(region)) return region;
+  if(R[region]) return region;
+  const base=region.split('-')[0];
+  const cand=names.filter(n=>n===base||n.startsWith(base+'-'));
+  const rc=cand.filter(n=>REACH.has(n));
+  return rc[0]||cand[0]||null;
+}
+function bfsFrom(src){
+  const dist={[src]:0}, prev={}, q=[src];
+  while(q.length){
+    const cur=q.shift();
+    for(const e of neighbors(cur)){
+      if(dist[e.to]!==undefined) continue;
+      if(!evalRule(e.rule)) continue;
+      dist[e.to]=dist[cur]+1; prev[e.to]={from:cur,edge:e}; q.push(e.to);
+    }
+  }
+  return {dist,prev};
+}
+function gatherTargets(){
+  const lines=document.getElementById('aIn').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const map=new Map();   // node -> [{loc,item,who}]
+  for(const line of lines){
+    const p=parseAccessLine(line); if(!p) continue;
+    const region=locToRegion(p.loc);
+    if(locStatus(p.loc, region).st!=='get') continue;   // region + check items
+    const node=resolveNode(region);
+    if(!node) continue;
+    if(!map.has(node)) map.set(node,[]);
+    map.get(node).push(p);
+  }
+  return map;
+}
+function pathLegs(prev, dst){
+  const legs=[]; let n=dst;
+  while(prev[n]){ legs.unshift({from:prev[n].from,to:n,edge:prev[n].edge}); n=prev[n].from; }
+  return legs;
+}
+function planRoute(){
+  const planout=document.getElementById('planout'), psum=document.getElementById('pSummary');
+  const startIn=document.getElementById('pStart').value.trim();
+  const source=resolveNode(startIn && R[startIn]?startIn:(startIn?locToRegion(startIn):null)) || 'Pallet Town';
+  const targetsMap=gatherTargets();
+  let targets=[...targetsMap.keys()].filter(n=>n!==source);
+  if(!REACH.has(source)){
+    planout.innerHTML=`<div class="plandrop">Start region <b>${esc(source)}</b> isn't reachable with your current items.</div>`;
+    psum.textContent=''; return;
+  }
+  if(!targets.length && !targetsMap.has(source)){
+    planout.innerHTML=`<div class="empty">No reachable target locations to collect. Paste some lines and check access first.</div>`;
+    psum.textContent=''; return;
+  }
+  // BFS from source + every target (so we have all pairwise distances + paths)
+  const BFS={}; BFS[source]=bfsFrom(source);
+  for(const t of targets) BFS[t]=bfsFrom(t);
+  const D=(a,b)=>{const d=BFS[a].dist[b]; return d===undefined?Infinity:d;};
+
+  // A stop you can't continue to directly isn't lost: you re-stage (Fly/Escape
+  // back to your start) and approach it fresh. legCost picks the cheaper of
+  // continuing directly vs re-staging. RESET ~ the cost of getting back to base.
+  const RESET=3;
+  const legCost=(a,t)=>Math.min(D(a,t), RESET + D(source,t));
+
+  // nearest-neighbour over legCost (never strands a reachable stop)
+  const order=[], dropped=[]; let cur=source, remaining=new Set(targets);
+  while(remaining.size){
+    let best=null, bd=Infinity;
+    for(const t of remaining){ const d=legCost(cur,t); if(d<bd){bd=d;best=t;} }
+    if(best===null||bd===Infinity){ remaining.forEach(t=>dropped.push(t)); break; }
+    order.push(best); remaining.delete(best); cur=best;
+  }
+
+  // or-opt: relocate each stop to a better slot (open path, source fixed)
+  function cost(seq){ let c=0,p=source; for(const n of seq){const d=legCost(p,n); if(d===Infinity)return Infinity; c+=d; p=n;} return c; }
+  if(order.length<=120){
+    for(let pass=0; pass<3; pass++){
+      let improved=false;
+      for(let i=0;i<order.length;i++){
+        for(let j=0;j<=order.length;j++){
+          if(j===i||j===i+1) continue;
+          const seq=order.slice(); const [node]=seq.splice(i,1);
+          seq.splice(j>i?j-1:j,0,node);
+          if(cost(seq)<cost(order)){ order.splice(0,order.length,...seq); improved=true; }
+        }
+      }
+      if(!improved) break;
+    }
+  }
+
+  // render (and build the graph path with the same direct/reset decisions)
+  const stops=[source,...order];
+  let html='', step=0, resets=0;
+  routePath=[source];
+  const legRow=l=>`<div class="leg">${esc(l.from)} — `+
+    (l.edge.kind==='door'?`door <span class="via">${esc(l.edge.via)}</span>`
+      :l.edge.kind==='fly'?`<span class="via">✈ Fly</span>`:'walk')+
+    ` → ${esc(l.to)}</div>`;
+  for(let i=0;i<stops.length;i++){
+    const node=stops[i], items=targetsMap.get(node)||[];
+    const isStart=i===0;
+    let legHtml='';
+    if(i>0){
+      const prevStop=stops[i-1];
+      const useReset = !(D(prevStop,node) <= RESET + D(source,node));
+      const fromNode = useReset?source:prevStop;
+      const legs=pathLegs(BFS[fromNode].prev, node); step+=legs.length;
+      if(useReset){ resets++;
+        if(routePath[routePath.length-1]!==source) routePath.push(source); }
+      legs.forEach(l=>routePath.push(l.to));
+      const note = useReset
+        ? `<span class="resettag">↻ re-stage to ${esc(source)}</span>, then ${legs.length} step(s):`
+        : `→ ${legs.length} step(s) from ${esc(prevStop)}`;
+      legHtml=`<details><summary>${note}</summary>`+legs.map(legRow).join('')+`</details>`;
+    }
+    const itemList = items.length
+      ? `<ul class="items">`+items.map(it=>`<li>${esc(it.loc)}`+
+          `${it.item?` <span class="who">— ${esc(it.item)}${it.who?' → '+esc(it.who):''}</span>`:''}</li>`).join('')+`</ul>`
+      : `<ul class="items"><li class="who">(start — no listed item here)</li></ul>`;
+    html+=`<div class="stop"><div class="stophead"><span class="sn">${isStart?'S':i}</span>`+
+      `<span class="rn" onclick="select('${js(node)}')">${esc(node)}</span>`+
+      `<span class="gi">${isStart?'start':items.length+' item(s)'}</span></div>`+
+      legHtml+itemList+`</div>`;
+  }
+  if(stops.length<2) routePath=null;
+  const collectedStops=order.length+(targetsMap.has(source)?1:0);
+  const totalStops=targetsMap.size;
+  let dropMsg='';
+  if(dropped.length) dropMsg=`<div class="plandrop">${dropped.length} stop(s) aren't reachable `+
+    `from your start at all with current items: `+
+    dropped.map(d=>`<a class="target" onclick="select('${js(d)}')">${esc(d)}</a>`).join(', ')+`</div>`;
+  const resetNote = resets?` (incl. ${resets} re-stage${resets>1?'s':''} via Fly/Escape)`:'';
+  planout.innerHTML=`<div class="plansum">Visit ${collectedStops} of ${totalStops} region-stops `+
+    `in ~${step} travel step(s)${resetNote}, starting at <b>${esc(source)}</b>. `+
+    `Expand a leg to see the doors/walks.</div>`+html+dropMsg;
+  psum.innerHTML=`<span style="color:var(--accent)">${collectedStops}/${totalStops} stops · ~${step} steps</span>`;
+  if(graphReady) drawRoute();
+}
+document.getElementById('pGo').onclick=planRoute;
+
+/* ---------- sidebar ---------- */
+const listEl = document.getElementById('list');
+function buildList(filter){
+  filter = (filter||'').toLowerCase();
+  const byArea = {};
+  for(const n of names){
+    if(filter && !n.toLowerCase().includes(filter)) continue;
+    const a = R[n].area;
+    (byArea[a]=byArea[a]||[]).push(n);
+  }
+  listEl.innerHTML='';
+  for(const a of Object.keys(byArea).sort()){
+    const g=document.createElement('div'); g.className='grp'; g.textContent=a;
+    listEl.appendChild(g);
+    for(const n of byArea[a]){
+      const d=document.createElement('div');
+      d.className='reg'+(n===selected?' sel':'')+(reachable(n)?'':' unreach');
+      d.dataset.name=n;
+      d.innerHTML=`<span class="dot" style="background:${COLORS[R[n].area]}"></span>`+
+        `<span>${esc(n)}</span>`;
+      d.onclick=()=>{
+        if(curTab==='route'){ document.getElementById(lastFocusBox).value=n;
+          lastFocusBox = lastFocusBox==='rFrom' ? 'rTo' : 'rFrom'; markFocus();
+          if(rFrom.value && rTo.value) runRoute(); }
+        else select(n);
+      };
+      listEl.appendChild(d);
+    }
+  }
+}
+document.getElementById('search').addEventListener('input',e=>buildList(e.target.value));
+
+/* ---------- detail ---------- */
+const detailEl=document.getElementById('detail');
+function select(n){
+  selected=n;
+  // refresh sidebar selection
+  for(const el of listEl.querySelectorAll('.reg'))
+    el.classList.toggle('sel', el.dataset.name===n);
+  const info=R[n];
+  const tgt=(name)=>`<a class="target${reachable(name)?'':' unreach'}" `+
+    `onclick="select('${js(name)}')">${esc(name)}</a>`;
+  const lockTag=(rule)=>{
+    if(evalRule(rule)) return '';
+    const need=missing(rule).join(', ');
+    return `<span class="lock">🔒 need <span class="need">${esc(need)}</span></span>`;
+  };
+  // door exits: usually free; elevator exits are gated by the Lift Key
+  const exits=info.exits.map(e=>{
+    const ok=evalRule(e.rule);
+    return `<div class="warp${ok?'':' locked'}"><span class="door">${esc(e.door)}</span>`+
+    `<span class="arrow">→</span>${tgt(e.dest)}${lockTag(e.rule)}</div>`;
+  }).join('')||'<div class="empty">no exits</div>';
+  const ents=info.entrances.map(e=>
+    `<div class="warp">${tgt(e.from)}`+
+    `<span class="arrow">— via</span><span class="door">${esc(e.door)}</span></div>`
+  ).join('')||'<div class="empty">nothing leads here</div>';
+  const wsym={both:'↔',out:'→',in:'←'};
+  const walks=(info.walks||[]).map(e=>{
+    const ok=evalRule(e.rule);
+    return `<div class="warp${ok?'':' locked'}"><span class="warrow">${wsym[e.dir]}</span>`+
+      `${tgt(e.to)}${lockTag(e.rule)}</div>`;
+  }).join('')||'<div class="empty">no fixed connections</div>';
+  const here = reachable(n);
+  const banner = !reachDim ? '' :
+    (`<div class="reachbanner ${REACH.has(n)?'ok':'no'}">`+
+     (REACH.has(n)
+       ? '✓ Reachable with your current items.'
+       : '✗ Not reachable yet with your current items — check the 🔒 links / missing key items.')+
+     `</div>`);
+  detailEl.innerHTML=
+    `<h2><span class="dot" style="display:inline-block;background:${COLORS[info.area]}"></span> ${esc(n)}</h2>`+
+    `<div class="sub">Area: ${esc(info.area)} · ${info.exits.length} door exit(s) · `+
+    `${info.entrances.length} door incoming · ${(info.walks||[]).length} walk link(s)</div>`+
+    banner+
+    `<div class="legendline">A <b style="color:var(--warn)">door label</b> is that warp's `+
+    `<i>vanilla</i> destination — it's how you recognise the door in-game. The `+
+    `arrow shows where it <b>actually</b> leads now (decoupled, so “exits” and `+
+    `“arrives from” are independent). <b style="color:var(--good)">Walk</b> links are `+
+    `fixed overworld paths; a 🔒 one needs an item/ability you don't have toggled. `+
+    `Italic/greyed destinations aren't reachable yet.</div>`+
+    `<div class="col"><div class="box"><h3>Door exits from here (${info.exits.length})</h3>${exits}</div>`+
+    `<div class="box"><h3>Door arrivals here (${info.entrances.length})</h3>${ents}</div>`+
+    `<div class="box"><h3>Walk / overworld links (${(info.walks||[]).length})</h3>${walks}</div></div>`;
+  if(graphReady && graphMode) highlightGraph(n);
+}
+
+/* ---------- tabs ---------- */
+let graphMode=false, curTab='explore';
+document.getElementById('tabExplore').onclick=()=>switchTab('explore');
+document.getElementById('tabRoute').onclick=()=>switchTab('route');
+document.getElementById('tabAccess').onclick=()=>switchTab('access');
+document.getElementById('tabGraph').onclick=()=>switchTab('graph');
+function switchTab(mode){
+  curTab=mode; graphMode=(mode==='graph');
+  document.getElementById('tabExplore').classList.toggle('active',mode==='explore');
+  document.getElementById('tabRoute').classList.toggle('active',mode==='route');
+  document.getElementById('tabAccess').classList.toggle('active',mode==='access');
+  document.getElementById('tabGraph').classList.toggle('active',mode==='graph');
+  document.getElementById('detail').classList.toggle('hide',mode!=='explore');
+  document.getElementById('routepane').classList.toggle('show',mode==='route');
+  document.getElementById('accesspane').classList.toggle('show',mode==='access');
+  document.getElementById('graphpane').classList.toggle('show',mode==='graph');
+  if(mode==='route'){
+    if(!rFrom.value && selected) rFrom.value=selected;
+    markFocus(); (rFrom.value?rTo:rFrom).focus();
+  }
+  if(mode==='graph'){ if(!graphReady) initGraph();
+    if(routePath) drawRoute(); else if(selected) highlightGraph(selected); }
+}
+
+/* ---------- graph (force-directed, vanilla SVG) ---------- */
+const svg=document.getElementById('svg');
+const SVGNS='http://www.w3.org/2000/svg';
+let graphReady=false, nodes=[], links=[], walkLinks=[], nodeIdx={}, nodeEls={}, edgeEls=[], walkEls=[];
+let view={x:0,y:0,k:1}, W=1000, H=700;
+
+function initGraph(){
+  const rect=svg.getBoundingClientRect(); W=rect.width||1000; H=rect.height||700;
+  nodes=names.map((n,i)=>({id:n, area:R[n].area,
+     x:W/2+Math.cos(i)*300*Math.random()+ (Math.random()-.5)*W,
+     y:H/2+Math.sin(i)*300*Math.random()+ (Math.random()-.5)*H, vx:0, vy:0}));
+  nodes.forEach((d,i)=>nodeIdx[d.id]=i);
+  links=DATA.warps.map(w=>({s:nodeIdx[w.s], t:nodeIdx[w.d], l:w.l}));
+  walkLinks=(DATA.walks||[]).map(w=>({s:nodeIdx[w.a], t:nodeIdx[w.b], two:w.two, rule:w.rule}))
+            .filter(w=>w.s!=null && w.t!=null);
+  // arrow marker + groups
+  svg.innerHTML=
+    `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" `+
+    `markerHeight="6" orient="auto-start-end"><path d="M0,0L10,5L0,10z" fill="#39456b"/></marker>`+
+    `<marker id="arrhl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" `+
+    `orient="auto-start-end"><path d="M0,0L10,5L0,10z" fill="#5ab0ff"/></marker>`+
+    `<marker id="arrrt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" `+
+    `orient="auto-start-end"><path d="M0,0L10,5L0,10z" fill="#ffd54a"/></marker></defs>`;
+  const gWalks=mk('g'); gWalks.id='walks'; svg.appendChild(gWalks);
+  const gFly=mk('g'); gFly.id='routefly'; svg.appendChild(gFly);
+  const gEdges=mk('g'); gEdges.id='edges'; svg.appendChild(gEdges);
+  const gNodes=mk('g'); gNodes.id='nodes'; svg.appendChild(gNodes);
+  walkEls=walkLinks.map(()=>{const p=mk('line');p.setAttribute('class','walk');
+    gWalks.appendChild(p);return p;});
+  edgeEls=links.map(()=>{const p=mk('line');p.setAttribute('class','edge');
+    p.setAttribute('marker-end','url(#arr)');gEdges.appendChild(p);return p;});
+  for(const d of nodes){
+    const g=mk('g'); g.setAttribute('class','node');
+    const c=mk('circle'); c.setAttribute('r', radius(d.id));
+    c.setAttribute('fill', COLORS[d.area]);
+    const t=mk('text'); t.setAttribute('x',6); t.setAttribute('y',3);
+    t.textContent=d.id;
+    g.appendChild(c); g.appendChild(t);
+    g.onclick=(ev)=>{ev.stopPropagation();select(d.id);};
+    enableDrag(g,d,c);
+    document.getElementById('nodes').appendChild(g);
+    nodeEls[d.id]=g; d._c=c; d._t=t;
+  }
+  buildLegend();
+  runSim();
+  enablePanZoom();
+  graphReady=true;
+  applyReach();
+}
+/* dim unreachable nodes and mark unusable (locked) edges in the graph */
+function applyReach(){
+  if(!graphReady) return;
+  for(const d of nodes) nodeEls[d.id].classList.toggle('unreach', !reachable(d.id));
+  walkLinks.forEach((l,idx)=>walkEls[idx].classList.toggle('locked', !evalRule(l.rule)));
+}
+
+/* highlight the current route path (gold) on the graph */
+function drawRoute(){
+  // clear
+  edgeEls.forEach(e=>{e.classList.remove('route','hl','hlin','dim');e.setAttribute('marker-end','url(#arr)');});
+  walkEls.forEach(e=>e.classList.remove('route','hl','dim'));
+  nodes.forEach(d=>nodeEls[d.id].classList.remove('route','routeend','dim'));
+  document.getElementById('routefly').innerHTML='';
+  if(!routePath || routePath.length<2){ applyReach(); return; }
+  const onPath=new Set(routePath.map(n=>nodeIdx[n]));
+  // dim everything off-path
+  edgeEls.forEach(e=>e.classList.add('dim'));
+  walkEls.forEach(e=>e.classList.add('dim'));
+  nodes.forEach(d=>{ if(!onPath.has(nodeIdx[d.id])) nodeEls[d.id].classList.add('dim'); });
+  // light up each consecutive pair
+  for(let i=0;i+1<routePath.length;i++){
+    const a=nodeIdx[routePath[i]], b=nodeIdx[routePath[i+1]];
+    let done=false;
+    for(let k=0;k<links.length;k++) if(links[k].s===a&&links[k].t===b){
+      edgeEls[k].classList.remove('dim');edgeEls[k].classList.add('route');
+      edgeEls[k].setAttribute('marker-end','url(#arrrt)');done=true;break;}
+    if(!done) for(let k=0;k<walkLinks.length;k++)
+      if((walkLinks[k].s===a&&walkLinks[k].t===b)||(walkLinks[k].two&&walkLinks[k].s===b&&walkLinks[k].t===a)){
+        walkEls[k].classList.remove('dim');walkEls[k].classList.add('route');done=true;break;}
+    if(!done){  // no real edge between them => a Fly hop; draw a dashed gold line
+      const na=nodes[a], nb=nodes[b], ln=mk('line');
+      ln.setAttribute('class','flyline');
+      ln.setAttribute('x1',na.x);ln.setAttribute('y1',na.y);
+      ln.setAttribute('x2',nb.x);ln.setAttribute('y2',nb.y);
+      document.getElementById('routefly').appendChild(ln);
+    }
+  }
+  routePath.forEach((n,i)=>{const g=nodeEls[n];g.classList.remove('dim');g.classList.add('route');
+    if(i===0||i===routePath.length-1) g.classList.add('routeend');});
+  // fit view to path bounds
+  const xs=routePath.map(n=>nodes[nodeIdx[n]].x), ys=routePath.map(n=>nodes[nodeIdx[n]].y);
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const pad=80, bw=Math.max(maxx-minx,1)+pad*2, bh=Math.max(maxy-miny,1)+pad*2;
+  view.k=Math.max(.3,Math.min(2.2,Math.min(W/bw,H/bh)));
+  view.x=W/2-((minx+maxx)/2)*view.k; view.y=H/2-((miny+maxy)/2)*view.k; applyView();
+  document.getElementById('ginfo').innerHTML=
+    `<b>Route</b> · ${routePath.length-1} step(s)<br>`+
+    `<span style="color:#ffd54a">${esc(routePath[0])} → ${esc(routePath[routePath.length-1])}</span>`+
+    `<div class="hint">Gold = your route. Switch to Route tab to see the steps.</div>`;
+}
+function radius(id){return Math.max(3, Math.min(9, 2+ (R[id].exits.length+R[id].entrances.length+(R[id].walks||[]).length)/3));}
+function mk(t){return document.createElementNS(SVGNS,t);}
+
+function runSim(){
+  let iters=0; const max=320;
+  function tick(){
+    const k=0.9; const rep=2600;
+    for(let i=0;i<nodes.length;i++){
+      const a=nodes[i];
+      for(let j=i+1;j<nodes.length;j++){
+        const b=nodes[j]; let dx=a.x-b.x, dy=a.y-b.y; let d2=dx*dx+dy*dy||1;
+        if(d2>90000) continue; const f=rep/d2; const d=Math.sqrt(d2);
+        const fx=f*dx/d, fy=f*dy/d; a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy;
+      }
+    }
+    for(const l of links){
+      const a=nodes[l.s], b=nodes[l.t]; let dx=b.x-a.x, dy=b.y-a.y;
+      let d=Math.sqrt(dx*dx+dy*dy)||1; const f=(d-70)*0.015;
+      const fx=f*dx/d, fy=f*dy/d; a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy;
+    }
+    for(const l of walkLinks){
+      const a=nodes[l.s], b=nodes[l.t]; let dx=b.x-a.x, dy=b.y-a.y;
+      let d=Math.sqrt(dx*dx+dy*dy)||1; const f=(d-55)*0.03;  // walks pull tighter
+      const fx=f*dx/d, fy=f*dy/d; a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy;
+    }
+    for(const a of nodes){
+      a.vx+=(W/2-a.x)*0.0009; a.vy+=(H/2-a.y)*0.0009;
+      if(a._fix){a.vx=0;a.vy=0;}
+      a.x+=a.vx*0.5; a.y+=a.vy*0.5; a.vx*=k; a.vy*=k;
+    }
+    draw(); iters++;
+    if(iters<max) requestAnimationFrame(tick);
+  }
+  tick();
+}
+function draw(){
+  for(let i=0;i<links.length;i++){
+    const l=links[i], a=nodes[l.s], b=nodes[l.t], e=edgeEls[i];
+    e.setAttribute('x1',a.x);e.setAttribute('y1',a.y);
+    e.setAttribute('x2',b.x);e.setAttribute('y2',b.y);
+  }
+  for(let i=0;i<walkLinks.length;i++){
+    const l=walkLinks[i], a=nodes[l.s], b=nodes[l.t], e=walkEls[i];
+    e.setAttribute('x1',a.x);e.setAttribute('y1',a.y);
+    e.setAttribute('x2',b.x);e.setAttribute('y2',b.y);
+  }
+  for(const d of nodes){ nodeEls[d.id].setAttribute('transform',`translate(${d.x},${d.y})`);}
+}
+
+function highlightGraph(n){
+  const i=nodeIdx[n]; if(i==null) return;
+  // selecting a node takes over from any displayed route
+  routePath=null;
+  edgeEls.forEach(e=>e.classList.remove('route'));
+  walkEls.forEach(e=>e.classList.remove('route'));
+  nodes.forEach(d=>nodeEls[d.id].classList.remove('route','routeend'));
+  const keepN=new Set([i]);
+  links.forEach((l,idx)=>{
+    edgeEls[idx].classList.remove('hl','hlin','dim');
+    if(l.s===i){edgeEls[idx].classList.add('hl'); edgeEls[idx].setAttribute('marker-end','url(#arrhl)'); keepN.add(l.t);}
+    else if(l.t===i){edgeEls[idx].classList.add('hlin'); keepN.add(l.s); edgeEls[idx].setAttribute('marker-end','url(#arr)');}
+    else {edgeEls[idx].classList.add('dim'); edgeEls[idx].setAttribute('marker-end','url(#arr)');}
+  });
+  walkLinks.forEach((l,idx)=>{
+    walkEls[idx].classList.remove('hl','dim');
+    if(l.s===i||l.t===i){walkEls[idx].classList.add('hl'); keepN.add(l.s); keepN.add(l.t);}
+    else walkEls[idx].classList.add('dim');
+  });
+  nodes.forEach((d,idx)=>{ nodeEls[d.id].classList.toggle('dim', !keepN.has(idx)); });
+  // center
+  const d=nodes[i]; view.k=1.3; view.x=W/2-d.x*view.k; view.y=H/2-d.y*view.k; applyView();
+  const info=R[n];
+  document.getElementById('ginfo').innerHTML=
+    `<b>${esc(n)}</b><br>${esc(info.area)}<br>`+
+    `<span style="color:var(--accent)">→ ${info.exits.length} door exits</span> · `+
+    `<span style="color:var(--good)">← ${info.entrances.length} in</span> · `+
+    `<span style="color:#cfd6ee">↔ ${(info.walks||[]).length} walk</span>`+
+    `<div class="hint">Blue/green = shuffled doors · grey = fixed walk links. `+
+    `Click a node to focus. Drag nodes / pan / scroll to zoom.</div>`;
+}
+function buildLegend(){
+  const el=document.getElementById('glegend');
+  el.innerHTML=Object.entries(COLORS).sort().map(([a,c])=>
+    `<div><span class="dot" style="background:${c}"></span>${esc(a)}</div>`).join('');
+}
+
+/* pan/zoom */
+function applyView(){
+  const tf=`translate(${view.x},${view.y}) scale(${view.k})`;
+  document.getElementById('walks').setAttribute('transform',tf);
+  document.getElementById('routefly').setAttribute('transform',tf);
+  document.getElementById('edges').setAttribute('transform',tf);
+  document.getElementById('nodes').setAttribute('transform',tf);
+}
+function enablePanZoom(){
+  let pan=false,sx,sy;
+  svg.addEventListener('mousedown',e=>{if(e.target===svg||e.target.tagName==='svg'){pan=true;sx=e.clientX-view.x;sy=e.clientY-view.y;svg.classList.add('grab');}});
+  window.addEventListener('mousemove',e=>{if(pan){view.x=e.clientX-sx;view.y=e.clientY-sy;applyView();}});
+  window.addEventListener('mouseup',()=>{pan=false;svg.classList.remove('grab');});
+  svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();
+    const mx=e.clientX-r.left,my=e.clientY-r.top;const old=view.k;
+    view.k*=e.deltaY<0?1.12:0.89; view.k=Math.max(.2,Math.min(5,view.k));
+    view.x=mx-(mx-view.x)*(view.k/old); view.y=my-(my-view.y)*(view.k/old); applyView();
+  },{passive:false});
+}
+function enableDrag(g,d,c){
+  let drag=false,ox,oy;
+  g.addEventListener('mousedown',e=>{e.stopPropagation();drag=true;d._fix=true;
+    ox=e.clientX;oy=e.clientY;});
+  window.addEventListener('mousemove',e=>{if(drag){d.x+=(e.clientX-ox)/view.k;d.y+=(e.clientY-oy)/view.k;ox=e.clientX;oy=e.clientY;draw();}});
+  window.addEventListener('mouseup',()=>{if(drag){drag=false;}});
+}
+
+/* ---------- util ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function js(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+
+/* ---------- boot ---------- */
+buildTracker();
+computeReach();
+buildList('');
+select(names.find(n=>R[n].area==='Pallet Town' && n.includes('Pallet')) || names[0]);
+</script>
+</body>
+</html>
